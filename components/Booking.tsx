@@ -1,88 +1,135 @@
-import { CalendarDays, Clock, Info, Mail, MapPin, Phone } from 'lucide-react';
-import { CLINIC, DOCTORS, HOURS } from '@/lib/site';
+import { CalendarDays, Check, Info, Mail, MapPin, Phone } from 'lucide-react';
+import { CLINIC, DOCTORS, WEEK } from '@/lib/site';
 import Reveal from './Reveal';
-import { ButtonLink, IconCircle, Pill } from './ui';
-
-const contacts = [
-  { label: 'Phone', value: CLINIC.phone, icon: Phone },
-  { label: 'Email', value: CLINIC.email, icon: Mail },
-  { label: 'Visit', value: CLINIC.address, icon: MapPin },
-];
+import { ButtonLink, SectionHeader } from './ui';
 
 export default function Booking() {
   return (
     <section id="book" aria-labelledby="book-title" className="section">
-      <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+      <div className="container-page">
         <Reveal>
-          <Pill>Book an Appointment</Pill>
-          <h2 id="book-title" className="h2 mt-4">
-            Schedule your visit in minutes
-          </h2>
-          <p className="mt-5 max-w-[36rem] text-muted">
-            Check your doctor&apos;s schedule, then call, email, or visit us to secure your
-            appointment.
-          </p>
-
-          <ul className="mt-8 space-y-5">
-            {contacts.map(({ label, value, icon }) => (
-              <li key={label} className="flex items-start gap-4">
-                <IconCircle icon={icon} />
-                <div className="min-w-0">
-                  <p className="font-heading font-bold">{label}</p>
-                  <p className="text-muted [overflow-wrap:anywhere]">{value}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <ButtonLink href={CLINIC.phoneHref} arrow={false} className="mt-7 w-full sm:w-auto">
-            <Phone size={18} aria-hidden />
-            Call to Book
-          </ButtonLink>
+          <SectionHeader
+            id="book-title"
+            pill="Book an Appointment"
+            title="Schedule your visit in minutes"
+          >
+            <p>
+              Check your doctor&apos;s schedule, then call, email, or visit us to secure your
+              appointment.
+            </p>
+          </SectionHeader>
         </Reveal>
 
-        <Reveal className="rounded-panel border border-sage bg-surface p-5 shadow-soft sm:p-8">
-          <h3 className="flex items-center gap-2.5 text-xl">
-            <CalendarDays size={22} className="shrink-0 text-primary" aria-hidden />
-            Doctor schedules
-          </h3>
-          <ul className="mt-3 divide-y divide-sage">
-            {DOCTORS.map(({ name, specialty, days, hours }) => (
-              <li
-                key={name}
-                className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-              >
-                <div>
-                  <p className="font-heading font-bold">{name}</p>
-                  <p className="font-medium text-primary">{specialty}</p>
-                </div>
-                <div className="sm:text-right">
-                  <p className="font-medium">{days}</p>
-                  <p className="text-muted">{hours}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-3 rounded-card bg-mint p-5">
-            <h3 className="flex items-center gap-2.5 text-lg">
-              <Clock size={20} className="shrink-0 text-primary" aria-hidden />
-              Clinic hours
+        <Reveal className="mt-8 grid border border-sage bg-surface lg:mt-10 lg:grid-cols-[1fr_340px]">
+          <div className="p-5 sm:p-7 lg:p-8">
+            <h3 className="flex items-center gap-2.5 text-xl">
+              <CalendarDays size={22} className="shrink-0 text-primary" aria-hidden />
+              Doctor schedules
             </h3>
-            <dl className="mt-3 space-y-2.5 sm:space-y-1.5">
-              {HOURS.map(({ day, time }) => (
-                <div key={day} className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
-                  <dt className="text-muted">{day}</dt>
-                  <dd className="font-medium">{time}</dd>
-                </div>
+
+            {/* Tablet and desktop: week at a glance */}
+            <table className="mt-5 hidden w-full border-collapse text-left md:table">
+              <caption className="sr-only">Days and hours each doctor is available</caption>
+              <thead>
+                <tr className="border-y border-sage bg-background">
+                  <th scope="col" className="py-3 pl-3 font-medium">
+                    Doctor
+                  </th>
+                  {WEEK.map((day) => (
+                    <th key={day} scope="col" className="px-1 py-3 text-center font-medium">
+                      {day}
+                    </th>
+                  ))}
+                  <th scope="col" className="py-3 pl-3 font-medium">
+                    Hours
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {DOCTORS.map(({ name, specialty, workDays, hours }) => (
+                  <tr key={name} className="border-b border-sage">
+                    <th scope="row" className="py-4 pl-3 pr-2 font-normal leading-snug">
+                      <span className="block font-heading font-bold">{name}</span>
+                      <span className="mt-0.5 block text-primary">{specialty}</span>
+                    </th>
+                    {WEEK.map((day) => {
+                      const available = workDays.includes(day);
+                      return (
+                        <td key={day} className="px-1 text-center">
+                          <span
+                            className={`mx-auto grid h-8 w-8 place-items-center ${
+                              available ? 'bg-primary text-white' : 'bg-background text-muted'
+                            }`}
+                          >
+                            {available ? (
+                              <Check size={18} strokeWidth={2.5} aria-hidden />
+                            ) : (
+                              <span aria-hidden>–</span>
+                            )}
+                            <span className="sr-only">
+                              {available ? 'Available' : 'Not available'}
+                            </span>
+                          </span>
+                        </td>
+                      );
+                    })}
+                    <td className="py-4 pl-3 leading-snug text-muted">{hours}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Phones: simple list */}
+            <ul className="mt-3 divide-y divide-sage md:hidden">
+              {DOCTORS.map(({ name, specialty, days, hours }) => (
+                <li key={name} className="py-4 last:pb-0">
+                  <p className="font-heading font-bold">{name}</p>
+                  <p className="text-primary">{specialty}</p>
+                  <p className="mt-2 inline-block bg-mint px-3 py-1.5 leading-snug">
+                    <span className="font-medium">{days}</span> ·{' '}
+                    <span className="whitespace-nowrap">{hours}</span>
+                  </p>
+                </li>
               ))}
-            </dl>
+            </ul>
+
+            <p className="mt-6 flex items-start gap-3 text-muted">
+              <Info size={20} className="mt-[3px] shrink-0 text-primary" aria-hidden />
+              Demo only: schedules and contact details are samples.
+            </p>
           </div>
 
-          <p className="mt-5 flex items-start gap-3 text-muted">
-            <Info size={20} className="mt-[3px] shrink-0 text-primary" aria-hidden />
-            Demo only: schedules and contact details are samples. For emergencies, go to the nearest
-            hospital or call 911.
-          </p>
+          <div className="on-dark flex flex-col bg-primary p-6 text-white sm:p-8">
+            <h3 className="text-xl">Secure your appointment</h3>
+            <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-1">
+              <li className="flex items-start gap-3">
+                <Phone size={20} className="mt-[3px] shrink-0" aria-hidden />
+                {CLINIC.phone}
+              </li>
+              <li className="flex items-start gap-3 [overflow-wrap:anywhere]">
+                <Mail size={20} className="mt-[3px] shrink-0" aria-hidden />
+                {CLINIC.email}
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin size={20} className="mt-[3px] shrink-0" aria-hidden />
+                <a href="#contact" className="underline underline-offset-4 hover:no-underline">
+                  See clinic hours and location
+                </a>
+              </li>
+            </ul>
+            <ButtonLink
+              href={CLINIC.phoneHref}
+              variant="white"
+              arrow={false}
+              className="mt-7 w-full md:w-auto lg:w-full"
+            >
+              <Phone size={18} aria-hidden />
+              Call to Book
+            </ButtonLink>
+            <p className="mt-6 border-t border-white/30 pt-5 lg:mt-auto">
+              For emergencies, go to the nearest hospital or call 911.
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>

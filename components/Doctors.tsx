@@ -41,13 +41,11 @@ export default function Doctors() {
   };
 
   return (
-    <section id="doctors" aria-labelledby="doctors-title" className="section bg-mint">
+    <section id="doctors" aria-labelledby="doctors-title" className="section border-y border-sage bg-mint">
       <div className="container-page">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="inline-flex rounded-full border border-sage bg-surface px-4 py-1.5 text-[15px] font-medium leading-6 text-primary">
-              Our Doctors
-            </p>
+            <Pill>Our Doctors</Pill>
             <h2 id="doctors-title" className="h2 mt-4">
               Meet our specialists
             </h2>
@@ -57,7 +55,7 @@ export default function Doctors() {
           </ButtonLink>
         </div>
 
-        <Reveal className="mt-10">
+        <Reveal className="mt-8 lg:mt-10">
           <ul
             ref={listRef}
             onScroll={onScroll}
@@ -68,7 +66,7 @@ export default function Doctors() {
             {DOCTORS.map((doctor) => (
               <li
                 key={doctor.name}
-                className="w-[82%] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-panel border border-sage bg-surface shadow-soft transition duration-300 hover:shadow-lift md:w-auto md:max-w-none md:hover:-translate-y-1"
+                className="w-[82%] max-w-[340px] shrink-0 snap-center border border-sage bg-surface transition duration-300 hover:border-primary hover:shadow-lift md:w-auto md:max-w-none md:hover:-translate-y-1"
               >
                 <Image
                   src={asset(doctor.image)}

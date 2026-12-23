@@ -30,7 +30,7 @@ function FloatingCard({
 export default function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="overflow-hidden">
-      <div className="container-page grid items-center gap-12 pb-16 sm:gap-20 pt-10 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24 lg:pt-20">
+      <div className="container-page grid items-center gap-12 pb-16 sm:gap-20 pt-10 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-20 lg:pt-20">
         <div>
           <Pill icon={HeartPulse}>Better Health, Brighter Tomorrow</Pill>
           <h1

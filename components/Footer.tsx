@@ -24,7 +24,7 @@ function LinkColumn({ title, links }: { title: string; links: { href: string; la
 
 export default function Footer() {
   return (
-    <footer className="border-t border-sage bg-surface">
+    <footer className="bg-surface">
       <div className="container-page pb-8 pt-12 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1fr_1fr_1.4fr] lg:grid-cols-[1.6fr_0.8fr_1fr_1.5fr] lg:gap-x-10">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 rounded-card bg-background p-4 text-muted sm:px-6">
+        <p className="mt-10 border-l-4 border-primary bg-background p-4 text-muted sm:px-6">
           This website is for information only and does not replace a medical consultation. For
           emergencies, go to the nearest hospital or call 911.
         </p>

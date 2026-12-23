@@ -19,10 +19,35 @@ export function Logo() {
 
 export function Pill({ icon: Icon, children }: { icon?: LucideIcon; children: ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-sage bg-mint px-4 py-1.5 text-[15px] font-medium leading-6 text-primary">
+    <p className="inline-flex items-center gap-2 rounded-full border border-sage bg-surface px-4 py-1.5 text-[15px] font-medium leading-6 text-primary">
       {Icon && <Icon size={17} aria-hidden />}
       {children}
     </p>
+  );
+}
+
+/** Shared section heading: label and title on the left, short text or a button on the right. */
+export function SectionHeader({
+  id,
+  pill,
+  title,
+  children,
+}: {
+  id: string;
+  pill: string;
+  title: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+      <div>
+        <Pill>{pill}</Pill>
+        <h2 id={id} className="h2 mt-4 max-w-[38rem]">
+          {title}
+        </h2>
+      </div>
+      {children && <div className="max-w-[34rem] text-muted lg:justify-self-end">{children}</div>}
+    </div>
   );
 }
 

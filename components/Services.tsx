@@ -1,6 +1,6 @@
 import { ArrowUpRight, Brain, Heart, Stethoscope, Wind } from 'lucide-react';
 import Reveal from './Reveal';
-import { IconCircle, Pill } from './ui';
+import { IconCircle, SectionHeader } from './ui';
 
 const services = [
   { title: 'Neurology', text: 'Expert care for your brain and nervous system.', icon: Brain, tint: 'bg-mint' },
@@ -11,42 +11,42 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="section">
+    <section id="services" aria-labelledby="services-title" className="section border-t border-sage">
       <div className="container-page">
-        <Reveal className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
-          <div>
-            <Pill>Our Services</Pill>
-            <h2 id="services-title" className="h2 mt-4 max-w-[36rem]">
-              Specialized care for you and your family
-            </h2>
-          </div>
-          <p className="max-w-[34rem] text-muted">
-            From routine check-ups to specialist consultations, find the care you need in one calm,
-            friendly place.
-          </p>
+        <Reveal>
+          <SectionHeader
+            id="services-title"
+            pill="Our Services"
+            title="Specialized care for you and your family"
+          >
+            <p>
+              From routine check-ups to specialist consultations, find the care you need in one
+              calm, friendly place.
+            </p>
+          </SectionHeader>
         </Reveal>
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-3 md:grid-cols-2 md:gap-4 lg:mt-10 lg:grid-cols-4">
           {services.map(({ title, text, icon, tint }, i) => (
             <li key={title}>
               <Reveal delay={i * 70} className="h-full">
                 <div
-                  className={`group relative flex h-full flex-col rounded-panel border border-sage p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lift lg:min-h-[270px] ${tint}`}
+                  className={`group relative grid h-full grid-cols-[auto_1fr_auto] items-center gap-4 border border-sage p-4 transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lift md:p-6 lg:grid-cols-[1fr_auto] lg:content-between lg:items-start lg:gap-y-14 ${tint}`}
                 >
-                  <div className="flex items-start justify-between">
-                    <IconCircle icon={icon} large className="bg-surface" />
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-white transition-colors group-hover:bg-primary-hover">
-                      <ArrowUpRight size={19} aria-hidden />
-                    </span>
+                  <IconCircle icon={icon} large className="bg-surface" />
+                  <div className="lg:order-last lg:col-span-2 lg:min-h-[5.5rem]">
+                    <h3 className="text-lg leading-snug md:text-xl">
+                      {/* The link covers the whole card. */}
+                      <a href="#book" className="after:absolute after:inset-0">
+                        {title}
+                        <span className="sr-only"> – see schedules and book</span>
+                      </a>
+                    </h3>
+                    <p className="mt-1 leading-normal text-muted">{text}</p>
                   </div>
-                  <h3 className="mt-8 text-xl lg:mt-auto lg:pt-10">
-                    {/* The link covers the whole card. */}
-                    <a href="#book" className="after:absolute after:inset-0 after:rounded-panel">
-                      {title}
-                      <span className="sr-only"> – book an appointment</span>
-                    </a>
-                  </h3>
-                  <p className="mt-2 text-muted lg:min-h-[3.3em]">{text}</p>
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-white transition-colors group-hover:bg-primary-hover">
+                    <ArrowUpRight size={19} aria-hidden />
+                  </span>
                 </div>
               </Reveal>
             </li>

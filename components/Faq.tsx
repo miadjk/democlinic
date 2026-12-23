@@ -32,7 +32,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section">
+    <section id="faq" aria-labelledby="faq-title" className="section border-t border-sage">
       <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <Reveal>
           <Pill>FAQ</Pill>
@@ -43,14 +43,14 @@ export default function Faq() {
             Can&apos;t find your answer? Call us and our staff will be glad to help.
           </p>
         </Reveal>
-        <Reveal className="space-y-3">
+        <Reveal className="divide-y divide-sage border border-sage bg-surface">
           {items.map(({ q, a }, i) => {
             const isOpen = open === i;
             return (
               <div
                 key={q}
-                className={`rounded-card border border-sage transition-colors duration-200 ${
-                  isOpen ? 'bg-mint' : 'bg-surface'
+                className={`border-l-4 transition-colors duration-200 ${
+                  isOpen ? 'border-l-primary bg-mint' : 'border-l-transparent'
                 }`}
               >
                 <h3 className="tracking-normal">
@@ -60,7 +60,7 @@ export default function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex min-h-[60px] w-full items-center justify-between gap-4 rounded-card px-5 py-4 text-left text-[17px] leading-snug hover:text-primary sm:px-6"
+                    className="flex min-h-[60px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-[17px] leading-snug hover:text-primary sm:px-6"
                   >
                     {q}
                     <ChevronDown

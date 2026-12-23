@@ -26,9 +26,9 @@ export default function Page() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Services />
-        <About />
         <Stats />
+        <About />
+        <Services />
         <WhyUs />
         <Doctors />
         <Booking />
