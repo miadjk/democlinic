@@ -30,8 +30,8 @@ export default function PrivacyPolicy({ className = '' }: { className?: string }
             Privacy Policy (demo)
           </h2>
           <p className="mt-3 text-muted">
-            This is a design concept for a fictional clinic. The appointment form does not send,
-            save, or share anything you type, and this site sets no cookies of its own.
+            This is a design concept for a fictional clinic. It has no forms, does not
+            collect personal information, and sets no cookies of its own.
           </p>
           <p className="mt-3 text-muted">
             The map is loaded from OpenStreetMap, which has its own privacy policy. A real clinic

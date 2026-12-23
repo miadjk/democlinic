@@ -43,6 +43,12 @@ export const DOCTORS = [
   },
 ];
 
+export const HOURS = [
+  { day: 'Monday–Friday', time: '8:00 AM–5:00 PM' },
+  { day: 'Saturday', time: '8:00 AM–12:00 NN' },
+  { day: 'Sunday & Holidays', time: 'Closed' },
+];
+
 export const SERVICES = ['Neurology', 'Cardiology', 'Pulmonology', 'General Medicine'];
 
 export const HMOS = ['Maxicare', 'Intellicare', 'Medicard', 'PhilHealth', 'Cocolife'];

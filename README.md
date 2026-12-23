@@ -2,9 +2,9 @@
 
 > **Design demo — not a real clinic.** The clinic, doctors, ratings, address, and contact details are fictional.
 
-A minimal, responsive single-page website concept for a medical clinic: services, doctors, a front-end-only booking form, accepted HMOs, FAQ, and location. Designed as a portfolio piece by Camille B. Atibagos.
+A minimal, responsive single-page website concept for a medical clinic: services, doctors, doctor schedules and booking contacts, accepted HMOs, FAQ, and location. Designed as a portfolio piece by Camille B. Atibagos.
 
-**Live URL format:** `https://<username>.github.io/mati-city-clinic-demo/`
+**Live URL format:** `https://<username>.github.io/democlinic/`
 
 ## Built with
 
@@ -12,7 +12,7 @@ A minimal, responsive single-page website concept for a medical clinic: services
 - Tailwind CSS
 - lucide-react icons
 
-There is no server, database, or tracking. The booking form validates in the browser and never sends or stores anything.
+There is no server, database, or tracking. The site has no forms; visitors are shown schedules and contact details instead.
 
 ## Run locally
 
@@ -23,13 +23,13 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000/mati-city-clinic-demo/> (the path is required because of `basePath`).
+Open <http://localhost:3000/democlinic/> (the path is required because of `basePath`).
 
 `npm run build` creates the static site in `out/`.
 
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repository named `mati-city-clinic-demo` and push this project to `main`.
+1. Create a GitHub repository named `democlinic` and push this project to `main`.
 2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Push to `main`, or run **Deploy to GitHub Pages** from the **Actions** tab.
 
