@@ -1,4 +1,4 @@
-const basePath = '/mati-city-clinic-demo';
+const basePath = '/democlinic';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
