@@ -1,12 +1,13 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { CLINIC, HOURS } from '@/lib/site';
+import { DemoButton } from './DemoDialog';
 import Reveal from './Reveal';
-import { ButtonLink, IconCircle, SectionHeader } from './ui';
+import { buttonBase, buttonVariants, IconCircle, SectionHeader } from './ui';
 
 const rows = [
-  { label: 'Address', value: CLINIC.address, icon: MapPin },
-  { label: 'Phone', value: CLINIC.phone, icon: Phone },
-  { label: 'Email', value: CLINIC.email, icon: Mail },
+  { label: 'Address', value: CLINIC.address, icon: MapPin, action: false },
+  { label: 'Phone', value: CLINIC.phone, icon: Phone, action: true },
+  { label: 'Email', value: CLINIC.email, icon: Mail, action: true },
 ];
 
 // Mati City proper, Davao Oriental: 6.9522° N, 126.2173° E
@@ -23,22 +24,28 @@ export default function Contact() {
       <div className="container-page">
         <Reveal>
           <SectionHeader id="contact-title" pill="Contact &amp; Location" title="Visit us">
-            <ButtonLink href={CLINIC.phoneHref} arrow={false} className="w-full sm:w-auto">
+            <DemoButton className={`${buttonBase} ${buttonVariants.solid} w-full sm:w-auto`}>
               <Phone size={18} aria-hidden />
               Call the Clinic
-            </ButtonLink>
+            </DemoButton>
           </SectionHeader>
         </Reveal>
 
         <div className="mt-8 grid border border-sage lg:mt-10 lg:grid-cols-[440px_1fr]">
           <div className="divide-y divide-sage">
             <ul className="space-y-5 p-5 sm:p-7">
-              {rows.map(({ label, value, icon }) => (
+              {rows.map(({ label, value, icon, action }) => (
                 <li key={label} className="flex items-start gap-4">
                   <IconCircle icon={icon} />
                   <div className="min-w-0">
                     <p className="font-heading font-bold">{label}</p>
-                    <p className="text-muted [overflow-wrap:anywhere]">{value}</p>
+                    {action ? (
+                      <DemoButton className="-my-2 min-h-[44px] text-left text-muted underline decoration-sage underline-offset-4 [overflow-wrap:anywhere] hover:text-primary hover:decoration-primary">
+                        {value}
+                      </DemoButton>
+                    ) : (
+                      <p className="text-muted">{value}</p>
+                    )}
                   </div>
                 </li>
               ))}

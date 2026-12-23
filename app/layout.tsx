@@ -22,9 +22,11 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: 'Mati City Medical Clinic — Modern, Patient-First Healthcare (Demo)',
+  title: 'Cho Family Clinic — Modern, Patient-First Healthcare (Demo)',
   description:
-    'Design demo / concept website for a fictional clinic in Mati City, Davao Oriental: services, doctors, booking, FAQ, and location. Not a real clinic.',
+    'Design demo / concept website for a fictional clinic in Mati City, Davao Oriental: services, doctor schedules, FAQ, and location. Not a real clinic.',
+  // Stops phones from turning the sample number into a real call link.
+  formatDetection: { telephone: false, email: false, address: false },
   robots: { index: false, follow: false },
 };
 

@@ -1,6 +1,10 @@
 import { CLINIC, NAV_LINKS, SERVICES } from '@/lib/site';
+import { DemoButton } from './DemoDialog';
 import PrivacyPolicy from './PrivacyPolicy';
 import { Logo } from './ui';
+
+const contactLink =
+  'min-h-[44px] text-left underline-offset-4 hover:text-primary hover:underline lg:min-h-0';
 
 function LinkColumn({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
@@ -43,10 +47,14 @@ export default function Footer() {
           />
           <div className="col-span-2 md:col-span-1">
             <h2 className="text-lg">Contact</h2>
-            <address className="mt-3 space-y-3 not-italic text-muted [overflow-wrap:anywhere]">
+            <address className="mt-3 space-y-1 not-italic lg:space-y-3 text-muted [overflow-wrap:anywhere]">
               <p>{CLINIC.address}</p>
-              <p>{CLINIC.phone}</p>
-              <p>{CLINIC.email}</p>
+              <p>
+                <DemoButton className={contactLink}>{CLINIC.phone}</DemoButton>
+              </p>
+              <p>
+                <DemoButton className={contactLink}>{CLINIC.email}</DemoButton>
+              </p>
             </address>
           </div>
         </div>
@@ -59,7 +67,7 @@ export default function Footer() {
         <div className="mt-6 flex flex-col gap-2 border-t border-sage pt-6 text-muted lg:flex-row lg:items-center lg:justify-between">
           {/* A div, not a p: the dialog inside PrivacyPolicy is not valid in a paragraph. */}
           <div>
-            © 2026 Mati City Medical Clinic (fictional) ·{' '}
+            © 2026 Cho Family Clinic (fictional) ·{' '}
             <PrivacyPolicy className="min-h-[44px] lg:min-h-0" />
           </div>
           <p>Website demo / concept · by Camille B. Atibagos</p>

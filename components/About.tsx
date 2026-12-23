@@ -1,8 +1,8 @@
-import { Building2 } from 'lucide-react';
+import { Building2, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 import { asset } from '@/lib/site';
 import Reveal from './Reveal';
-import { ButtonLink, Pill, PlayLink } from './ui';
+import { ButtonLink, IconLink, Pill } from './ui';
 
 export default function About() {
   return (
@@ -14,6 +14,7 @@ export default function About() {
               src={asset('/images/clinic-reception.jpg')}
               alt="Bright, clean clinic reception area with a curved white front desk"
               fill
+              loading="eager"
               sizes="(min-width: 1024px) 568px, 100vw"
               className="object-cover"
             />
@@ -31,13 +32,15 @@ export default function About() {
               Modern Care for a <span className="text-primary">Healthier Future</span>
             </h2>
             <p className="mt-5 text-muted">
-              Mati City Medical Clinic puts patients first. Our experienced specialists use modern
+              Cho Family Clinic puts patients first. Our experienced specialists use modern
               equipment to diagnose early, explain clearly, and create a care plan that fits your
               life.
             </p>
             <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <ButtonLink href="#why-us">Learn More</ButtonLink>
-              <PlayLink href="#doctors">Our Story · Watch Video</PlayLink>
+              <ButtonLink href="#services">Learn More</ButtonLink>
+              <IconLink href="#why-us" icon={ShieldCheck}>
+                Why Choose Us
+              </IconLink>
             </div>
           </div>
         </div>

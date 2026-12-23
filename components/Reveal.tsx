@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 
-/** Gentle fade-up the first time an element scrolls into view. */
+/**
+ * Gentle fade-up the first time an element scrolls into view.
+ * Content is visible by default and is never hidden in advance: the animation only plays
+ * on entry, so if JavaScript, the observer, or the animation fails, nothing stays blank.
+ */
 export default function Reveal({
   children,
   className = '',
@@ -16,28 +20,20 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Already on screen (or scrolled past): leave it alone, so nothing flashes.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already seen
 
-    el.classList.add('reveal-pending');
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Also reveal when an anchor jump has carried the reader past it.
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        el.style.transitionDelay = `${delay}ms`;
-        el.classList.add('reveal-in');
-        el.classList.remove('reveal-pending');
-        observer.disconnect();
-      },
-      { rootMargin: '0px 0px -40px 0px' },
-    );
-    observer.observe(el);
-    return () => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
       observer.disconnect();
-      el.classList.remove('reveal-pending');
-    };
+      // Skip it when a jump lands past the entry point, so visible content doesn't blink.
+      if (entry.boundingClientRect.top < window.innerHeight * 0.6) return;
+      el.style.animationDelay = `${delay}ms`;
+      el.classList.add('fade-up');
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [delay]);
 
   return (

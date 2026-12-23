@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { asset, DOCTORS } from '@/lib/site';
 import Reveal from './Reveal';
-import { ButtonLink, Pill } from './ui';
+import { Pill } from './ui';
 
 export default function Doctors() {
   const listRef = useRef<HTMLUListElement>(null);
@@ -43,17 +43,10 @@ export default function Doctors() {
   return (
     <section id="doctors" aria-labelledby="doctors-title" className="section border-y border-sage bg-mint">
       <div className="container-page">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <Pill>Our Doctors</Pill>
-            <h2 id="doctors-title" className="h2 mt-4">
-              Meet our specialists
-            </h2>
-          </div>
-          <ButtonLink href="#book" variant="outline">
-            View All Doctors
-          </ButtonLink>
-        </div>
+        <Pill>Our Doctors</Pill>
+        <h2 id="doctors-title" className="h2 mt-4">
+          Meet our specialists
+        </h2>
 
         <Reveal className="mt-8 lg:mt-10">
           <ul
@@ -61,7 +54,7 @@ export default function Doctors() {
             onScroll={onScroll}
             tabIndex={swipeable ? 0 : undefined}
             aria-label="Our doctors"
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-1 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:p-0 lg:gap-6"
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-1 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:p-0 lg:grid-cols-4"
           >
             {DOCTORS.map((doctor) => (
               <li
@@ -73,15 +66,21 @@ export default function Doctors() {
                   alt={doctor.alt}
                   width={800}
                   height={880}
-                  className="aspect-[10/11] w-full object-cover"
+                  loading="eager"
+                  className="aspect-[10/11] w-full object-cover object-top md:aspect-square lg:aspect-[10/11]"
                 />
-                <div className="p-5 lg:p-6">
-                  <h3 className="text-xl md:text-lg lg:text-xl">{doctor.name}</h3>
+                <div className="p-5">
+                  <h3 className="text-xl lg:text-lg">{doctor.name}</h3>
                   <p className="mt-1 font-medium text-primary">{doctor.specialty}</p>
                   <p className="mt-4 flex items-start gap-2.5 border-t border-sage pt-4 text-muted">
                     <CalendarDays size={20} className="mt-[3px] shrink-0 text-primary" aria-hidden />
                     <span>
-                      {doctor.days} · <span className="whitespace-nowrap">{doctor.hours}</span>
+                      {doctor.schedule.map(({ days, hours }) => (
+                        <span key={days} className="block">
+                          {days} <span className="md:hidden">· </span>
+                          <span className="whitespace-nowrap">{hours}</span>
+                        </span>
+                      ))}
                     </span>
                   </p>
                 </div>

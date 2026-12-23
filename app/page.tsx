@@ -2,6 +2,7 @@ import About from '@/components/About';
 import Booking from '@/components/Booking';
 import Contact from '@/components/Contact';
 import CtaBand from '@/components/CtaBand';
+import DemoDialog from '@/components/DemoDialog';
 import Doctors from '@/components/Doctors';
 import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
@@ -38,6 +39,7 @@ export default function Page() {
         <CtaBand />
       </main>
       <Footer />
+      <DemoDialog />
     </>
   );
 }

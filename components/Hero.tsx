@@ -1,7 +1,7 @@
-import { HeartPulse, ShieldCheck, Star, Users, type LucideIcon } from 'lucide-react';
+import { CalendarDays, HeartPulse, Users, type LucideIcon } from 'lucide-react';
 import Image from 'next/image';
-import { asset } from '@/lib/site';
-import { ButtonLink, IconCircle, Pill, PlayLink } from './ui';
+import { asset, DOCTORS, WEEK } from '@/lib/site';
+import { ButtonLink, IconCircle, IconLink, Pill } from './ui';
 
 function FloatingCard({
   icon,
@@ -40,21 +40,17 @@ export default function Hero() {
             Advanced Care for a <span className="text-primary">Healthier</span> You
           </h1>
           <p className="mt-5 max-w-[34rem] text-muted md:text-lg md:leading-[1.65]">
-            At Mati City Medical Clinic, we combine modern technology with caring doctors to give you
+            At Cho Family Clinic, we combine modern technology with caring doctors to give you
             treatment that fits your needs.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink href="#services" className="w-full sm:w-auto">
               Explore Our Services
             </ButtonLink>
-            <PlayLink href="#about" className="w-full sm:w-auto">
-              Watch Video
-            </PlayLink>
+            <IconLink href="#doctors" icon={Users} className="w-full sm:w-auto">
+              Meet Our Doctors
+            </IconLink>
           </div>
-          <p className="mt-6 flex items-start gap-2 text-muted">
-            <Star size={20} className="mt-[3px] shrink-0 fill-primary text-primary" aria-hidden />
-            4.9 average rating from our patients (demo)
-          </p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[540px]">
@@ -77,15 +73,15 @@ export default function Hero() {
               />
             </div>
             <FloatingCard
-              icon={ShieldCheck}
-              title="25+ Years"
-              text="Trusted Healthcare"
+              icon={CalendarDays}
+              title={`Open ${WEEK.length} Days`}
+              text="Monday to Saturday"
               className="bottom-[30%] left-0 sm:bottom-[30%]"
             />
             <FloatingCard
               icon={Users}
-              title="50+"
-              text="Expert Doctors"
+              title={`${DOCTORS.length} Sample Doctors`}
+              text="With weekly schedules"
               className="-bottom-[2%] right-0 sm:bottom-[8%]"
             />
           </div>

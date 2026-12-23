@@ -16,7 +16,7 @@ const items = [
   },
   {
     q: 'Which HMOs do you accept?',
-    a: 'We accept Maxicare, Intellicare, Medicard, PhilHealth, and Cocolife. Please bring your card.',
+    a: 'This is a sample. Your clinic’s accepted HMOs and insurance providers will be listed here.',
   },
   {
     q: 'What are your clinic hours?',

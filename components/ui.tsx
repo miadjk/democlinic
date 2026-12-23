@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { ArrowRight, CirclePlay, Leaf } from 'lucide-react';
+import { ArrowRight, Leaf } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CLINIC } from '@/lib/site';
 
@@ -12,7 +12,7 @@ export function Logo() {
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-white">
         <Leaf size={20} aria-hidden />
       </span>
-      {CLINIC.shortName}
+      {CLINIC.name}
     </a>
   );
 }
@@ -72,7 +72,7 @@ export function IconCircle({
 export const buttonBase =
   'group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-base font-medium transition-colors duration-200';
 
-const variants = {
+export const buttonVariants = {
   solid: 'bg-primary text-white hover:bg-primary-hover',
   outline: 'border border-primary bg-surface text-primary hover:bg-primary hover:text-white',
   white: 'bg-white text-primary hover:bg-mint',
@@ -88,13 +88,13 @@ export function ButtonLink({
 }: {
   href: string;
   children: ReactNode;
-  variant?: keyof typeof variants;
+  variant?: keyof typeof buttonVariants;
   arrow?: boolean;
   className?: string;
   onClick?: () => void;
 }) {
   return (
-    <a href={href} onClick={onClick} className={`${buttonBase} ${variants[variant]} ${className}`}>
+    <a href={href} onClick={onClick} className={`${buttonBase} ${buttonVariants[variant]} ${className}`}>
       {children}
       {arrow && <Arrow />}
     </a>
@@ -111,12 +111,15 @@ export function Arrow() {
   );
 }
 
-export function PlayLink({
+/** Quieter text link with an icon, used beside a solid button. */
+export function IconLink({
   href,
+  icon: Icon,
   children,
   className = '',
 }: {
   href: string;
+  icon: LucideIcon;
   children: ReactNode;
   className?: string;
 }) {
@@ -125,7 +128,7 @@ export function PlayLink({
       href={href}
       className={`inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-4 py-2 font-medium text-ink transition-colors duration-200 hover:bg-mint hover:text-primary ${className}`}
     >
-      <CirclePlay size={28} strokeWidth={1.6} className="shrink-0 text-primary" aria-hidden />
+      <Icon size={24} strokeWidth={1.8} className="shrink-0 text-primary" aria-hidden />
       {children}
     </a>
   );

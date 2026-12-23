@@ -6,7 +6,7 @@ const features = [
   { title: 'Expert Doctors', text: 'Skilled specialists across many fields.', icon: Stethoscope },
   { title: 'Modern Technology', text: 'Up-to-date tools for accurate results.', icon: Microscope },
   { title: 'Personalized Care', text: 'Treatment plans made for your needs.', icon: HeartHandshake },
-  { title: '24/7 Support', text: 'Help is a call or message away.', icon: Headset },
+  { title: 'Friendly Support', text: 'Help is a call or message away.', icon: Headset },
 ];
 
 export default function WhyUs() {

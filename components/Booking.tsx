@@ -1,7 +1,10 @@
 import { CalendarDays, Check, Info, Mail, MapPin, Phone } from 'lucide-react';
 import { CLINIC, DOCTORS, WEEK } from '@/lib/site';
+import { DemoButton } from './DemoDialog';
 import Reveal from './Reveal';
-import { ButtonLink, SectionHeader } from './ui';
+import { buttonBase, buttonVariants, SectionHeader } from './ui';
+
+const contactLink = 'text-left underline underline-offset-4 hover:no-underline';
 
 export default function Booking() {
   return (
@@ -46,7 +49,7 @@ export default function Booking() {
                 </tr>
               </thead>
               <tbody>
-                {DOCTORS.map(({ name, specialty, workDays, hours }) => (
+                {DOCTORS.map(({ name, specialty, workDays, schedule }) => (
                   <tr key={name} className="border-b border-sage">
                     <th scope="row" className="py-4 pl-3 pr-2 font-normal leading-snug">
                       <span className="block font-heading font-bold">{name}</span>
@@ -73,7 +76,16 @@ export default function Booking() {
                         </td>
                       );
                     })}
-                    <td className="py-4 pl-3 leading-snug text-muted">{hours}</td>
+                    <td className="py-4 pl-3 leading-snug text-muted">
+                      {schedule.map(({ days, hours }) => (
+                        <span key={days} className="block [&:not(:first-child)]:mt-1.5">
+                          {schedule.length > 1 && (
+                            <span className="font-medium text-ink">{days} </span>
+                          )}
+                          <span className="whitespace-nowrap">{hours}</span>
+                        </span>
+                      ))}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -81,14 +93,16 @@ export default function Booking() {
 
             {/* Phones: simple list */}
             <ul className="mt-3 divide-y divide-sage md:hidden">
-              {DOCTORS.map(({ name, specialty, days, hours }) => (
+              {DOCTORS.map(({ name, specialty, schedule }) => (
                 <li key={name} className="py-4 last:pb-0">
                   <p className="font-heading font-bold">{name}</p>
                   <p className="text-primary">{specialty}</p>
-                  <p className="mt-2 inline-block bg-mint px-3 py-1.5 leading-snug">
-                    <span className="font-medium">{days}</span> ·{' '}
-                    <span className="whitespace-nowrap">{hours}</span>
-                  </p>
+                  {schedule.map(({ days, hours }) => (
+                    <p key={days} className="mt-2 w-fit bg-mint px-3 py-1.5 leading-snug">
+                      <span className="font-medium">{days}</span> ·{' '}
+                      <span className="whitespace-nowrap">{hours}</span>
+                    </p>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -104,28 +118,23 @@ export default function Booking() {
             <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-1">
               <li className="flex items-start gap-3">
                 <Phone size={20} className="mt-[3px] shrink-0" aria-hidden />
-                {CLINIC.phone}
+                <DemoButton className={contactLink}>{CLINIC.phone}</DemoButton>
               </li>
               <li className="flex items-start gap-3 [overflow-wrap:anywhere]">
                 <Mail size={20} className="mt-[3px] shrink-0" aria-hidden />
-                {CLINIC.email}
+                <DemoButton className={contactLink}>{CLINIC.email}</DemoButton>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={20} className="mt-[3px] shrink-0" aria-hidden />
-                <a href="#contact" className="underline underline-offset-4 hover:no-underline">
+                <a href="#contact" className={contactLink}>
                   See clinic hours and location
                 </a>
               </li>
             </ul>
-            <ButtonLink
-              href={CLINIC.phoneHref}
-              variant="white"
-              arrow={false}
-              className="mt-7 w-full md:w-auto lg:w-full"
-            >
+            <DemoButton className={`${buttonBase} ${buttonVariants.white} mt-7 w-full`}>
               <Phone size={18} aria-hidden />
               Call to Book
-            </ButtonLink>
+            </DemoButton>
             <p className="mt-6 border-t border-white/30 pt-5 lg:mt-auto">
               For emergencies, go to the nearest hospital or call 911.
             </p>
